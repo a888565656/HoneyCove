@@ -1712,6 +1712,9 @@
             📮 請寄紙本喜帖給我
           </option>
 
+          <option value="電子與紙本喜帖我都想要" id="bothInvitationOption">
+	    ✨ 電子與紙本喜帖我都想要</option>
+
           <option value="不需要喜帖">
             🌿 不需要喜帖
           </option>
@@ -2139,6 +2142,9 @@
       const paperOption =
         document.getElementById('paperInvitationOption');
 
+      const bothOption =
+        document.getElementById('bothInvitationOption');
+
 
       if (
         !attendanceSelect ||
@@ -2200,6 +2206,15 @@
 
         }
 
+        if(bothOption){
+          
+          bothOption.hidden = true;
+
+          bothOption.disabled = true;
+
+          bothOption.style.display = 'none';
+        }
+
 
         if (
           invitationSelect.value.includes('紙本喜帖')
@@ -2248,6 +2263,15 @@
 
           paperOption.style.display = '';
 
+        }
+
+        if(bothOption){
+          
+          bothOption.hidden = false;
+
+          bothOption.disabled = false;
+
+          bothOption.style.display = '';
         }
 
 
@@ -2526,181 +2550,72 @@
         "w-full px-4 py-3 rounded-xl border border-slate-200 outline-none transition text-sm bg-slate-100 opacity-60 cursor-not-allowed";
 
 
-      if (
-        val.includes('電子喜帖')
-      ) {
-
+  
+      if (val.includes('我都想要')) {
+        // 電子與紙本皆需要：啟用 Email 與 地址，兩者皆為必填
         emailInput.disabled = false;
-
         emailInput.required = true;
-
-        emailInput.className =
-          activeInputClass;
-
-        emailInput.placeholder =
-          '請輸入您的 Email 地址';
-
-
-        if (
-          emailInput.value ===
-          'no_email@wedding.com'
-        ) {
-          emailInput.value = '';
-        }
-
-
-        if (emailStar) {
-          emailStar.classList.remove('hidden');
-        }
-
-
-        if (emailContainer) {
-
-          emailContainer.className =
-            'p-2.5 -mx-2.5 rounded-xl border border-morandi-gold/30 bg-morandi-gold/5 transition-all duration-300';
-
-        }
-
-
-        addressInput.disabled = true;
-
-        addressInput.required = false;
-
-        addressInput.className =
-          disabledInputClass;
-
-        addressInput.placeholder =
-          '選擇寄送紙本喜帖時開啟';
-
-
-        if (addressStar) {
-          addressStar.classList.add('hidden');
-        }
-
-
-        if (addressContainer) {
-
-          addressContainer.className =
-            'p-2.5 -mx-2.5 rounded-xl border border-transparent transition-all duration-300';
-
-        }
-
-      }
-
-
-      else if (
-        val.includes('紙本喜帖')
-      ) {
+        emailInput.className = activeInputClass;
+        emailInput.placeholder = '請輸入您的 Email 地址';
+        if (emailStar) emailStar.classList.remove('hidden');
+        if (emailContainer) emailContainer.className = 'p-2.5 -mx-2.5 rounded-xl border border-morandi-gold/30 bg-morandi-gold/5 transition-all duration-300';
 
         addressInput.disabled = false;
-
         addressInput.required = true;
+        addressInput.className = activeInputClass;
+        addressInput.placeholder = '請輸入完整郵寄地址與收件人名稱';
+        if (addressStar) addressStar.classList.remove('hidden');
+        if (addressContainer) addressContainer.className = 'p-2.5 -mx-2.5 rounded-xl border border-morandi-gold/30 bg-morandi-gold/5 transition-all duration-300';
+      } else if (val.includes('電子喜帖')) {
+        // 僅電子喜帖：開啟 Email，清空並停用地址
+        emailInput.disabled = false;
+        emailInput.required = true;
+        emailInput.className = activeInputClass;
+        emailInput.placeholder = '請輸入您的 Email 地址';
+        if (emailStar) emailStar.classList.remove('hidden');
+        if (emailContainer) emailContainer.className = 'p-2.5 -mx-2.5 rounded-xl border border-morandi-gold/30 bg-morandi-gold/5 transition-all duration-300';
 
-        addressInput.className =
-          activeInputClass;
-
-        addressInput.placeholder =
-          '請輸入完整郵寄地址與收件人名稱';
-
-
-        if (
-          addressInput.value ===
-          '不需要郵寄地址'
-        ) {
-          addressInput.value = '';
-        }
-
-
-        if (addressStar) {
-          addressStar.classList.remove('hidden');
-        }
-
-
-        if (addressContainer) {
-
-          addressContainer.className =
-            'p-2.5 -mx-2.5 rounded-xl border border-morandi-gold/30 bg-morandi-gold/5 transition-all duration-300';
-
-        }
-
-
-        emailInput.disabled = true;
-
-        emailInput.required = false;
-
-        emailInput.className =
-          disabledInputClass;
-
-        emailInput.placeholder =
-          '選擇寄送電子喜帖時開啟';
-
-
-        if (emailStar) {
-          emailStar.classList.add('hidden');
-        }
-
-
-        if (emailContainer) {
-
-          emailContainer.className =
-            'p-2.5 -mx-2.5 rounded-xl border border-transparent transition-all duration-300';
-
-        }
-
-      }
-
-
-      else {
-
-        emailInput.disabled = true;
-
-        emailInput.required = false;
-
-        emailInput.className =
-          disabledInputClass;
-
-        emailInput.placeholder =
-          '請先選擇喜帖領取方式';
-
-
-        if (emailStar) {
-          emailStar.classList.add('hidden');
-        }
-
-
-        if (emailContainer) {
-
-          emailContainer.className =
-            'p-2.5 -mx-2.5 rounded-xl border border-transparent transition-all duration-300';
-
-        }
-
-
+        addressInput.value = '';
         addressInput.disabled = true;
-
         addressInput.required = false;
+        addressInput.className = disabledInputClass;
+        addressInput.placeholder = '選擇寄送紙本或兩者皆要時開啟';
+        if (addressStar) addressStar.classList.add('hidden');
+        if (addressContainer) addressContainer.className = 'p-2.5 -mx-2.5 rounded-xl border border-transparent transition-all duration-300';
+      } else if (val.includes('紙本喜帖')) {
+        // 僅紙本喜帖：開啟地址，清空並停用 Email
+        emailInput.value = '';
+        emailInput.disabled = true;
+        emailInput.required = false;
+        emailInput.className = disabledInputClass;
+        emailInput.placeholder = '選擇寄送電子喜帖或兩者皆要時開啟';
+        if (emailStar) emailStar.classList.add('hidden');
+        if (emailContainer) emailContainer.className = 'p-2.5 -mx-2.5 rounded-xl border border-transparent transition-all duration-300';
 
-        addressInput.className =
-          disabledInputClass;
+        addressInput.disabled = false;
+        addressInput.required = true;
+        addressInput.className = activeInputClass;
+        addressInput.placeholder = '請輸入完整郵寄地址與收件人名稱';
+        if (addressStar) addressStar.classList.remove('hidden');
+        if (addressContainer) addressContainer.className = 'p-2.5 -mx-2.5 rounded-xl border border-morandi-gold/30 bg-morandi-gold/5 transition-all duration-300';
+      } else {
+        // 不需要喜帖或未選擇：清空並停用兩者
+        emailInput.value = '';
+        emailInput.disabled = true;
+        emailInput.required = false;
+        emailInput.className = disabledInputClass;
+        emailInput.placeholder = '請先選擇喜帖領取方式';
+        if (emailStar) emailStar.classList.add('hidden');
+        if (emailContainer) emailContainer.className = 'p-2.5 -mx-2.5 rounded-xl border border-transparent transition-all duration-300';
 
-        addressInput.placeholder =
-          '請先選擇喜帖領取方式';
-
-
-        if (addressStar) {
-          addressStar.classList.add('hidden');
-        }
-
-
-        if (addressContainer) {
-
-          addressContainer.className =
-            'p-2.5 -mx-2.5 rounded-xl border border-transparent transition-all duration-300';
-
-        }
-
+        addressInput.value = '';
+        addressInput.disabled = true;
+        addressInput.required = false;
+        addressInput.className = disabledInputClass;
+        addressInput.placeholder = '請先選擇喜帖領取方式';
+        if (addressStar) addressStar.classList.add('hidden');
+        if (addressContainer) addressContainer.className = 'p-2.5 -mx-2.5 rounded-xl border border-transparent transition-all duration-300';
       }
-
     }
 
 

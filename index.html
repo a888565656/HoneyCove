@@ -1766,6 +1766,10 @@
 
           郵寄地址
 
+          <span class="text-[10px] text-morandi-muted font-normal">
+            (需包含 3~6 碼郵遞區號)
+          </span>
+
           <span class="font-cormorant text-morandi-gold font-semibold uppercase ml-1">
             ADDRESS
           </span>
@@ -1782,6 +1786,8 @@
           id="addressInput"
           name="entry.1299100011"
           placeholder="請先選擇喜帖領取方式"
+          pattern=".*[0-9]{3,6}.*"
+          title="請於地址中包含 3 至 6 碼郵遞區號（例如：100 台北市中正區...）"
           disabled
           class="w-full px-4 py-3 rounded-xl border border-slate-200 outline-none transition text-sm bg-slate-100 opacity-60">
 
@@ -2563,7 +2569,7 @@
         addressInput.disabled = false;
         addressInput.required = true;
         addressInput.className = activeInputClass;
-        addressInput.placeholder = '請輸入完整郵寄地址與收件人名稱';
+        addressInput.placeholder = '請輸入含郵遞區號(如 100)之完整郵寄地址與收件人';
         if (addressStar) addressStar.classList.remove('hidden');
         if (addressContainer) addressContainer.className = 'p-2.5 -mx-2.5 rounded-xl border border-morandi-gold/30 bg-morandi-gold/5 transition-all duration-300';
       } else if (val.includes('電子喜帖')) {
@@ -2595,7 +2601,7 @@
         addressInput.disabled = false;
         addressInput.required = true;
         addressInput.className = activeInputClass;
-        addressInput.placeholder = '請輸入完整郵寄地址與收件人名稱';
+        addressInput.placeholder = '請輸入含郵遞區號(如 100)之完整郵寄地址與收件人';
         if (addressStar) addressStar.classList.remove('hidden');
         if (addressContainer) addressContainer.className = 'p-2.5 -mx-2.5 rounded-xl border border-morandi-gold/30 bg-morandi-gold/5 transition-all duration-300';
       } else {
@@ -2843,13 +2849,13 @@
 
 
         if (
-          !val.includes('紙本喜帖')
+          !val.includes('紙本喜帖') && !val.includes('電子與紙本喜帖我都想要')
         ) {
 
           addressInput.disabled = false;
 
           addressInput.value =
-            '不需要郵寄地址';
+            '000 不需要郵寄地址';
 
         }
 

@@ -1357,11 +1357,18 @@
         出席回函
       </h2>
 
-      <p class="text-xs text-morandi-muted mt-2 leading-relaxed">
-        為利宴席統計，請於 2026 年 12 月 31 日前填寫完畢
-      </p>
+      <!-- 提前關閉表單親切提示橫幅 -->
+      <div class="mt-4 bg-morandi-gold/10 border border-morandi-gold/30 rounded-xl p-4 text-center shadow-sm">
+        <p class="text-sm font-bold text-morandi-dark flex items-center justify-center gap-1.5">
+          <i class="fa-solid fa-heart text-morandi-gold"></i>
+          <span>感謝大家的熱情回覆！表單提前關閉~</span>
+        </p>
+        <p class="text-xs text-morandi-muted mt-1.5 leading-relaxed">
+          若有任何異動或特殊需求，歡迎隨時直接聯繫新人喔 💕
+        </p>
+      </div>
 
-      <div class="w-12 h-[2px] bg-morandi-gold mx-auto mt-3"></div>
+      <div class="w-12 h-[2px] bg-morandi-gold mx-auto mt-4"></div>
 
     </div>
 
@@ -1379,8 +1386,8 @@
       method="POST"
       target="hidden_iframe"
       id="weddingForm"
-      onsubmit="prepareBeforeSubmit(); submitted=true; showSubmittingState();"
-      class="glow-card rounded-2xl p-6 sm:p-10 border border-white space-y-5">
+      onsubmit="return false;"
+      class="glow-card rounded-2xl p-6 sm:p-10 border border-white space-y-5 opacity-75">
 
 
       <!-- NAME -->
@@ -1403,9 +1410,9 @@
         <input
           type="text"
           name="entry.2047345391"
-          required
-          placeholder="請輸入您的姓名"
-          class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-morandi-gold focus:ring-1 focus:ring-morandi-gold outline-none transition text-sm bg-white/80">
+          disabled
+          placeholder="表單已關閉"
+          class="w-full px-4 py-3 rounded-xl border border-slate-200 outline-none transition text-sm bg-slate-100 opacity-60 cursor-not-allowed">
 
       </div>
 
@@ -1434,9 +1441,9 @@
         <input
           type="text"
           name="entry.1766251007"
-          required
-          placeholder="請輸入您的電話、LINE ID 或 IG等"
-          class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-morandi-gold focus:ring-1 focus:ring-morandi-gold outline-none transition text-sm bg-white/80">
+          disabled
+          placeholder="表單已關閉"
+          class="w-full px-4 py-3 rounded-xl border border-slate-200 outline-none transition text-sm bg-slate-100 opacity-60 cursor-not-allowed">
 
       </div>
 
@@ -1460,11 +1467,11 @@
 
         <select
           name="entry.1339287923"
-          required
-          class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-morandi-gold focus:ring-1 focus:ring-morandi-gold outline-none transition text-sm appearance-none bg-white/80">
+          disabled
+          class="w-full px-4 py-3 rounded-xl border border-slate-200 outline-none transition text-sm appearance-none bg-slate-100 opacity-60 cursor-not-allowed">
 
           <option value="" disabled selected>
-            請選擇關係
+            表單已提前關閉
           </option>
 
           <option value="承餘的親友">
@@ -1504,12 +1511,12 @@
         <select
           name="entry.1336036681"
           id="attendanceSelect"
-          required
+          disabled
           onchange="handleAttendanceChange()"
-          class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-morandi-gold focus:ring-1 focus:ring-morandi-gold outline-none transition text-sm appearance-none bg-white/80">
+          class="w-full px-4 py-3 rounded-xl border border-slate-200 outline-none transition text-sm appearance-none bg-slate-100 opacity-60 cursor-not-allowed">
 
           <option value="" disabled selected>
-            請選擇出席意願
+            表單已提前關閉
           </option>
 
           <option value="我確定可以參加!">
@@ -1548,17 +1555,18 @@
           type="hidden"
           name="entry.1188616045"
           id="guestCountHidden"
+          disabled
           value="1位">
 
 
         <select
           id="guestCountSelect"
-          required
+          disabled
           onchange="handleGuestCountChange()"
-          class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-morandi-gold focus:ring-1 focus:ring-morandi-gold outline-none transition text-sm appearance-none bg-white/80">
+          class="w-full px-4 py-3 rounded-xl border border-slate-200 outline-none transition text-sm appearance-none bg-slate-100 opacity-60 cursor-not-allowed">
 
           <option value="" disabled selected>
-            請選擇總人數
+            表單已提前關閉
           </option>
 
           <option value="0位" id="zeroGuestOption" hidden style="display:none;">
@@ -1607,13 +1615,15 @@
             type="hidden"
             name="entry.1535829381"
             id="dietHidden"
+            disabled
             value="0">
 
 
           <select
             id="dietSelect"
+            disabled
             onchange="handleDietChange()"
-            class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-morandi-gold focus:ring-1 focus:ring-morandi-gold outline-none transition text-sm appearance-none bg-white/80">
+            class="w-full px-4 py-3 rounded-xl border border-slate-200 outline-none transition text-sm appearance-none bg-slate-100 opacity-60 cursor-not-allowed">
 
             <option value="0" selected>
               全葷食 (0位素食)
@@ -1643,13 +1653,15 @@
             type="hidden"
             name="entry.630238932"
             id="chairsHidden"
+            disabled
             value="0">
 
 
           <select
             id="chairsSelect"
+            disabled
             onchange="handleChairsChange()"
-            class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-morandi-gold focus:ring-1 focus:ring-morandi-gold outline-none transition text-sm appearance-none bg-white/80">
+            class="w-full px-4 py-3 rounded-xl border border-slate-200 outline-none transition text-sm appearance-none bg-slate-100 opacity-60 cursor-not-allowed">
 
             <option value="0" selected>
               不需要
@@ -1696,12 +1708,12 @@
         <select
           name="entry.2080928339"
           id="invitationMethodSelect"
-          required
+          disabled
           onchange="handleInvitationMethodChange()"
-          class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-morandi-gold focus:ring-1 focus:ring-morandi-gold outline-none transition text-sm appearance-none bg-white/80">
+          class="w-full px-4 py-3 rounded-xl border border-slate-200 outline-none transition text-sm appearance-none bg-slate-100 opacity-60 cursor-not-allowed">
 
           <option value="" disabled selected>
-            請選擇喜帖領取方式
+            表單已提前關閉
           </option>
 
           <option value="請寄電子喜帖給我">
@@ -1713,7 +1725,8 @@
           </option>
 
           <option value="電子與紙本喜帖我都想要" id="bothInvitationOption">
-	    ✨ 電子與紙本喜帖我都想要</option>
+            ✨ 電子與紙本喜帖我都想要
+          </option>
 
           <option value="不需要喜帖">
             🌿 不需要喜帖
@@ -1749,9 +1762,9 @@
           type="email"
           id="emailInput"
           name="entry.1521896031"
-          placeholder="請先選擇喜帖領取方式"
+          placeholder="表單已關閉"
           disabled
-          class="w-full px-4 py-3 rounded-xl border border-slate-200 outline-none transition text-sm bg-slate-100 opacity-60">
+          class="w-full px-4 py-3 rounded-xl border border-slate-200 outline-none transition text-sm bg-slate-100 opacity-60 cursor-not-allowed">
 
       </div>
 
@@ -1785,11 +1798,11 @@
           type="text"
           id="addressInput"
           name="entry.1299100011"
-          placeholder="請先選擇喜帖領取方式"
+          placeholder="表單已關閉"
           pattern=".*[0-9]{3,6}.*"
           title="請於地址中包含 3 至 6 碼郵遞區號（例如：100 台北市中正區...）"
           disabled
-          class="w-full px-4 py-3 rounded-xl border border-slate-200 outline-none transition text-sm bg-slate-100 opacity-60">
+          class="w-full px-4 py-3 rounded-xl border border-slate-200 outline-none transition text-sm bg-slate-100 opacity-60 cursor-not-allowed">
 
       </div>
 
@@ -1812,8 +1825,9 @@
         <textarea
           name="entry.1716942766"
           rows="3"
-          placeholder="寫下您想對承餘與禹彤說的話..."
-          class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-morandi-gold focus:ring-1 focus:ring-morandi-gold outline-none transition text-sm bg-white/80 resize-none"></textarea>
+          disabled
+          placeholder="表單已關閉，歡迎直接向新人獻上祝福 💕"
+          class="w-full px-4 py-3 rounded-xl border border-slate-200 outline-none transition text-sm bg-slate-100 opacity-60 cursor-not-allowed resize-none"></textarea>
 
       </div>
 
@@ -1836,8 +1850,9 @@
         <textarea
           name="entry.1777039153"
           rows="3"
-          placeholder="如有食物過敏、輪椅推車或育嬰室等當日需求，或其它告知事宜，請在此註明..."
-          class="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-morandi-gold focus:ring-1 focus:ring-morandi-gold outline-none transition text-sm bg-white/80 resize-none"></textarea>
+          disabled
+          placeholder="表單已關閉，若有需求請直接聯繫新人喔"
+          class="w-full px-4 py-3 rounded-xl border border-slate-200 outline-none transition text-sm bg-slate-100 opacity-60 cursor-not-allowed resize-none"></textarea>
 
       </div>
 
@@ -1847,10 +1862,12 @@
       <button
         type="submit"
         id="submitBtn"
-        class="w-full py-4 rounded-xl bg-morandi-gold text-white font-medium text-base tracking-widest hover:bg-morandi-dark transition duration-300 shadow-md hover:shadow-lg flex items-center justify-center space-x-2">
+        disabled
+        class="w-full py-4 rounded-xl bg-slate-300 text-slate-500 font-medium text-base tracking-widest cursor-not-allowed flex items-center justify-center space-x-2">
 
+        <i class="fa-solid fa-lock text-xs"></i>
         <span>
-          送出回函 CONFIRM
+          回函已提前截止 CLOSED
         </span>
 
       </button>
